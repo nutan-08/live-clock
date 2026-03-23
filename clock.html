@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Clock</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Arial', sans-serif;
+      background-color: #1e1e1e;
+    }
+
+    .clock {
+      background-color: #333;
+      color: #00ff99;
+      padding: 30px 60px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0,255,153,0.5);
+    }
+
+    .time {
+      font-size: 3em;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .weekday {
+      font-size: 1.2em;
+      color: #ffffff;
+      opacity: 0.8;
+      margin-bottom: 5px;
+    }
+
+    .date {
+      font-size: 1.5em;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="clock">
+    <div class="time" id="time">--:--:--</div>
+    <div class="weekday" id="weekday">----</div>
+    <div class="date" id="date">--/--/----</div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+
+      // 12-hour format with AM/PM
+      let hours = now.getHours();
+      const ampm = hours >= 12 ? "PM" : "AM";
+      hours = hours % 12 || 12; // convert 0 → 12 for midnight
+      let minutes = now.getMinutes().toString().padStart(2, '0');
+      let seconds = now.getSeconds().toString().padStart(2, '0');
+      const timeString = `${hours}:${minutes}:${seconds} ${ampm}`;
+
+      // Format date DD/MM/YYYY
+      const day = now.getDate().toString().padStart(2, '0');
+      const month = (now.getMonth() + 1).toString().padStart(2, '0');
+      const year = now.getFullYear();
+      const dateString = `${day}/${month}/${year}`;
+
+      // Weekday
+      const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const weekdayString = days[now.getDay()];
+
+      // Update HTML
+      document.getElementById('time').innerText = timeString;
+      document.getElementById('weekday').innerText = weekdayString;
+      document.getElementById('date').innerText = dateString;
+    }
+
+    // Update every second
+    setInterval(updateClock, 1000);
+
+    // Initial call
+    updateClock();
+  </script>
+
+</body>
+</html>
